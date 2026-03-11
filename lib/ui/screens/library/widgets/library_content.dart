@@ -22,15 +22,28 @@ class LibraryContent extends StatelessWidget {
           SizedBox(height: 50),
       
           Expanded(
-            child: ListView.builder(
-              itemCount: mv.songs.length,
-              itemBuilder: (context, index) => SongTile(
-                song: mv.songs[index],
-                isPlaying: mv.isSongPlaying(mv.songs[index]) ,
-                onTap: () {
-                  mv.start(mv.songs[index]);
-                },
-              ),
+            child: Builder(
+              builder: (context) {
+
+                 if (mv.isLoading) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                if (mv.error != null) {
+                  return Center(child: Text(mv.error!));
+                }
+
+                return ListView.builder(
+                  itemCount: mv.songs!.length,
+                  itemBuilder: (context, index) => SongTile(
+                    song: mv.songs![index],
+                    isPlaying: mv.isSongPlaying(mv.songs![index]) ,
+                    onTap: () {
+                      mv.start(mv.songs![index]);
+                    },
+                  ),
+                );
+              }
             ),
           ),
         ],
